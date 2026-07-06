@@ -39,17 +39,23 @@ export interface OnrampEngineProps {
   token?: string;
   /** Provider keys / partner URLs. Any left unset → that button opens the provider's site. */
   keys?: OnrampEngineKeys;
-  /** Accent color (default cyrusthegreat gold). */
-  accentColor?: string;
-  /** Visual theme (default "dark"). */
-  theme?: "dark" | "light";
   /** Show the "engine by cyrusthegreat" footer (default true). */
   showBrand?: boolean;
+  /**
+   * "staging" (default) → sandbox: the full flow is testable but no real
+   * money moves (Ramp uses its demo host; pass each provider's sandbox
+   * key/URL). "production" → real purchases. Shows a "test mode" badge in
+   * staging.
+   */
+  env?: "staging" | "production";
   className?: string;
   style?: React.CSSProperties;
 }
 
-const DEFAULT_ACCENT = "#E5B33D"; // cyrusthegreat gold
+// Locked to the cyrusthegreat identity — dark + gold — on purpose. The
+// engine is a brand artifact; re-theming it (light, custom accent) would
+// dilute the "engine by cyrusthegreat" mark, so those props were removed.
+const ACCENT = "#E5B33D"; // cyrusthegreat gold
 
 interface Provider {
   key: string;
@@ -71,6 +77,8 @@ function toQuery(o: Record<string, string | undefined>): string {
 function buildProviders(p: OnrampEngineProps): Provider[] {
   const k = p.keys ?? {};
   const { recipientAddress: to, amount, token } = p;
+  const staging = (p.env ?? "staging") !== "production";
+  const rampBase = staging ? "https://app.demo.ramp.network" : "https://app.ramp.network";
   return [
     {
       key: "onramper",
@@ -109,7 +117,7 @@ function buildProviders(p: OnrampEngineProps): Provider[] {
       kyc: "light first-buy",
       kycGood: false,
       configured: !!k.rampHostApiKey,
-      url: `https://app.ramp.network/?${toQuery({
+      url: `${rampBase}/?${toQuery({
         hostApiKey: k.rampHostApiKey,
         userAddress: to,
         fiatValue: amount,
@@ -148,9 +156,10 @@ const EXT = "M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 
 const ZAP = "M13 2 3 14h9l-1 8 10-12h-9z";
 
 export const OnrampEngine: React.FC<OnrampEngineProps> = (props) => {
-  const accent = props.accentColor ?? DEFAULT_ACCENT;
-  const dark = (props.theme ?? "dark") === "dark";
+  const accent = ACCENT;         // locked to the cyrusthegreat gold identity
+  const dark = true;             // dark-only, on brand
   const showBrand = props.showBrand ?? true;
+  const staging = (props.env ?? "staging") !== "production";
   const providers = buildProviders(props);
 
   const c = {
@@ -197,9 +206,18 @@ export const OnrampEngine: React.FC<OnrampEngineProps> = (props) => {
         <span style={{ width: 28, height: 28, borderRadius: "50%", background: `${accent}40`, display: "inline-flex", alignItems: "center", justifyContent: "center", color: accent }}>
           <Icon d={CARD} size={15} />
         </span>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: accent, lineHeight: 1.15 }}>Buy crypto — Apple Pay / Google Pay / card</div>
-          <div style={{ fontSize: 10, color: c.sub }}>Pick a provider. Delivered to your wallet on <span style={{ color: c.text, fontWeight: 600 }}>mainnet</span>.</div>
+        <div style={{ flex: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: accent, lineHeight: 1.15 }}>Buy crypto — Apple Pay / Google Pay / card</span>
+            {staging && (
+              <span style={{ fontSize: 8, fontWeight: 700, textTransform: "uppercase", color: "#e6b23a", background: "#e6b23a26", border: "1px solid #e6b23a66", borderRadius: 3, padding: "1px 5px" }}>test mode</span>
+            )}
+          </div>
+          <div style={{ fontSize: 10, color: c.sub }}>
+            {staging
+              ? <>Sandbox — full flow testable, <span style={{ color: c.text, fontWeight: 600 }}>no real money moves</span>.</>
+              : <>Pick a provider. Delivered to your wallet on <span style={{ color: c.text, fontWeight: 600 }}>mainnet</span>.</>}
+          </div>
         </div>
       </div>
 

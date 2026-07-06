@@ -27,12 +27,11 @@ import { OnrampEngine } from "@cyrusthegreat/onramp-engine";
   recipientAddress="0xYourWallet"     // optional — omit and the buyer enters their own
   amount="25"
   token="USDC"
-  theme="dark"                          // or "light"
-  accentColor="#E5B33D"                 // default cyrusthegreat gold
+  env="staging"                         // "staging" (default, no real money) or "production"
   keys={{
-    onramperApiKey: "pk_prod_…",        // aggregator — biggest bang
+    onramperApiKey: "pk_test_…",        // aggregator — biggest bang; use a test key in staging
     rampHostApiKey: "…",
-    guardarianUrl: "https://…",         // full partner widget URL
+    guardarianUrl: "https://…",         // full partner widget URL (staging URL while env="staging")
     mercuryoUrl: "https://…",
     alchemyPayUrl: "https://…",
     onrampMoneyUrl: "https://…",
@@ -50,10 +49,11 @@ Any key left unset → that provider's button opens the provider's site with a `
 | `amount` | `string` | — | fiat amount hint |
 | `token` | `string` | — | target crypto symbol |
 | `keys` | `OnrampEngineKeys` | `{}` | provider apiKeys / partner URLs |
-| `accentColor` | `string` | `#E5B33D` | |
-| `theme` | `"dark" \| "light"` | `"dark"` | |
+| `env` | `"staging" \| "production"` | `"staging"` | sandbox (no real money) vs live; shows a "test mode" badge in staging |
 | `showBrand` | `boolean` | `true` | the "engine by cyrusthegreat" footer |
 | `className` / `style` | | | outer container overrides |
+
+The engine is locked to the dark **cyrusthegreat gold** look on purpose — it's a brand artifact, so every embed carries the identity (no theme/accent overrides).
 
 ## Non-React sites
 
