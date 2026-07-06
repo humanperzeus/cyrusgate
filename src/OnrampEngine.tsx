@@ -217,8 +217,10 @@ export const OnrampEngine: React.FC<OnrampEngineProps> = (props) => {
                 )}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                {!p.configured && <span style={{ fontSize: 8, color: c.faint, textTransform: "uppercase", fontWeight: 600 }}>setup</span>}
-                <span style={{ color: accent, opacity: 0.75 }}><Icon d={EXT} size={13} /></span>
+                {!p.configured && (
+                  <span style={{ fontSize: 8, fontWeight: 700, textTransform: "uppercase", color: accent, background: `${accent}2e`, borderRadius: 3, padding: "1px 4px" }}>soon</span>
+                )}
+                <span style={{ color: accent, opacity: 0.85 }}><Icon d={EXT} size={13} /></span>
               </span>
             </span>
             <span style={{ fontSize: 10, color: c.sub, lineHeight: 1.2 }}>{p.methods}</span>
