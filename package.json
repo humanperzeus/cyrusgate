@@ -1,7 +1,7 @@
 {
-  "name": "@cyrusthegreat/onramp-engine",
+  "name": "@cyrusgate/onramp-engine",
   "version": "0.1.0",
-  "description": "Drop-in multi-provider crypto onramp widget (Apple Pay / Google Pay / card). Self-contained React component — no Tailwind, no backend, config via props. Engine by cyrusthegreat.",
+  "description": "CyrusGate — drop-in multi-provider crypto onramp widget (Apple Pay / Google Pay / card). Self-contained React component: no Tailwind, no backend, config via props. Powered by CyrusGate.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -31,11 +31,12 @@
     "widget",
     "react",
     "web3",
-    "cyrusthegreat"
+    "cyrusgate",
+    "aggregator"
   ],
   "author": "Human Khoobsirat",
   "license": "MIT",
-  "homepage": "https://cyrusthegreat.dev",
+  "homepage": "https://cyrusgate.dev",
   "peerDependencies": {
     "react": ">=17",
     "react-dom": ">=17"

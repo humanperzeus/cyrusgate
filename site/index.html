@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CyrusGate — the crypto onramp, one line of code</title>
+<meta name="description" content="CyrusGate is a drop-in multi-provider crypto onramp widget — Apple Pay / Google Pay / card, curated by lowest KYC. Embed it with one line or npm install. Powered by CyrusGate." />
+<meta property="og:title" content="CyrusGate — the crypto onramp, one line" />
+<meta property="og:description" content="Drop-in multi-provider crypto onramp. Apple Pay / Google Pay / card. Embed with one line." />
+<meta name="color-scheme" content="dark" />
+<style>
+  :root{--gold:#E5B33D;--bg:#0b0b0d;--card:#151318;--text:#F5F0E6;--sub:#9a948a;--border:#2a2620}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--text)}
+  .dot{width:16px;height:16px;border-radius:4px;background:var(--gold)}
+  nav a{margin-left:18px;color:var(--sub);font-size:14px}
+  .hero{text-align:center;padding:52px 0 32px}
+  .hero h1{font-size:42px;line-height:1.12;margin:0 0 14px;font-weight:800}
+  .hero h1 .g{color:var(--gold)}
+  .hero p{font-size:18px;color:var(--sub);max-width:620px;margin:0 auto 26px}
+  .cta{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;font-size:14px}
+  .btn.p{background:var(--gold);color:#1c1a17} .btn.s{border:1.5px solid var(--border);color:var(--text)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:15px} .card p{margin:0;color:var(--sub);font-size:13px}
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;margin:40px 0}
+  @media(max-width:760px){.demo{grid-template-columns:1fr}.hero h1{font-size:32px}}
+  pre{background:#0f0e11;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:12px;color:#cfc9bd}
+  code{font-family:ui-monospace,Menlo,monospace}
+  h2{font-size:24px;margin:44px 0 10px}
+  .muted{color:var(--sub);font-size:13px}
+  iframe{border:0;border-radius:14px;width:100%;height:430px;background:transparent}
+  footer{border-top:1px solid var(--border);margin-top:56px;padding:26px 0;color:var(--sub);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><span class="dot"></span>CyrusGate</span>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#embed">Embed</a>
+      <a href="https://github.com/humanperzeus/cyrusgate" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>The crypto onramp,<br><span class="g">one line of code.</span></h1>
+    <p>A drop-in widget that lets your users buy crypto with Apple&nbsp;Pay, Google&nbsp;Pay, or card — across a curated set of providers, ordered by lowest KYC. No backend. Embed with one line, or <code>npm install</code>.</p>
+    <div class="cta">
+      <a class="btn p" href="#embed">Get the embed</a>
+      <a class="btn s" href="#how">See how it works</a>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card"><h3>Multi-provider</h3><p>Onramper (aggregator), Guardarian, Mercuryo, Ramp, Alchemy Pay, Onramp.money — the user picks.</p></div>
+    <div class="card"><h3>Lowest-KYC first</h3><p>Ranked by KYC friction. Card / Apple / Google Pay always need light KYC — we route to the least.</p></div>
+    <div class="card"><h3>No backend</h3><p>Pure frontend. Each provider opens its hosted onramp; crypto lands in the user's own wallet.</p></div>
+    <div class="card"><h3>Staging built in</h3><p>Test the whole flow with sandbox keys — no real money — then flip to production.</p></div>
+  </div>
+
+  <section class="demo" id="how">
+    <div>
+      <h2>Live, right here</h2>
+      <p class="muted">This is the real widget. Pick a provider — each opens its onramp in a new tab. Every embed carries the <b style="color:var(--gold)">powered by CyrusGate</b> mark.</p>
+      <p class="muted">Config via props/URL: deliver-to wallet, amount, token. Locked to the CyrusGate gold identity so it looks consistent everywhere.</p>
+    </div>
+    <div>
+      <iframe src="https://cyrusthegreat.dev/embed/onramp?token=USDC&amount=25" title="CyrusGate onramp demo" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <section id="embed">
+    <h2>Embed on any site</h2>
+    <p class="muted">Static iframe — inert, no flash, framable anywhere:</p>
+    <pre><code>&lt;iframe src="https://cyrusgate.dev/embed/onramp?token=USDC&amount=25"
+        width="460" height="420" style="border:0;border-radius:12px" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+
+    <h2>Or npm (React)</h2>
+    <pre><code>npm i @cyrusgate/onramp-engine</code></pre>
+    <pre><code>import { OnrampEngine } from "@cyrusgate/onramp-engine";
+
+&lt;OnrampEngine token="USDC" amount="25" env="staging" /&gt;</code></pre>
+  </section>
+
+  <footer>
+    <span>© 2026 CyrusGate · MIT</span>
+    <span>Used by <a href="https://cyrusthegreat.dev" target="_blank" rel="noopener">cyrusthegreat.dev</a> · <a href="https://github.com/humanperzeus/cyrusgate" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>

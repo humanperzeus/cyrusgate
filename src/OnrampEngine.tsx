@@ -1,12 +1,12 @@
 import * as React from "react";
 
 /**
- * @cyrusthegreat/onramp-engine
+ * @cyrusgate/onramp-engine — powered by CyrusGate (cyrusgate.dev)
  *
  * A drop-in, framework-light crypto onramp widget: one card that lets a user
  * buy crypto with Apple Pay / Google Pay / card, choosing from a curated set
- * of providers. Self-contained — no Tailwind, no CSS import, no backend. All
- * styling is inline and theme-able; all config is via props.
+ * of providers. Self-contained — no Tailwind, no CSS import, no backend.
+ * Locked to the CyrusGate gold identity; all config is via props.
  *
  * Card / Apple Pay / Google Pay rails always require at least light KYC
  * (card-network + AML). These providers are ordered by low/fast KYC, led by
@@ -39,7 +39,7 @@ export interface OnrampEngineProps {
   token?: string;
   /** Provider keys / partner URLs. Any left unset → that button opens the provider's site. */
   keys?: OnrampEngineKeys;
-  /** Show the "engine by cyrusthegreat" footer (default true). */
+  /** Show the "powered by CyrusGate" footer (default true). */
   showBrand?: boolean;
   /**
    * "staging" (default) → sandbox: the full flow is testable but no real
@@ -52,10 +52,10 @@ export interface OnrampEngineProps {
   style?: React.CSSProperties;
 }
 
-// Locked to the cyrusthegreat identity — dark + gold — on purpose. The
-// engine is a brand artifact; re-theming it (light, custom accent) would
-// dilute the "engine by cyrusthegreat" mark, so those props were removed.
-const ACCENT = "#E5B33D"; // cyrusthegreat gold
+// Locked to the CyrusGate identity — dark + gold — on purpose. The engine
+// is a brand artifact; re-theming it would dilute the "powered by CyrusGate"
+// mark, so theme/accent props were removed.
+const ACCENT = "#E5B33D"; // CyrusGate gold
 
 interface Provider {
   key: string;
@@ -156,7 +156,7 @@ const EXT = "M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 
 const ZAP = "M13 2 3 14h9l-1 8 10-12h-9z";
 
 export const OnrampEngine: React.FC<OnrampEngineProps> = (props) => {
-  const accent = ACCENT;         // locked to the cyrusthegreat gold identity
+  const accent = ACCENT;         // locked to the CyrusGate gold identity
   const dark = true;             // dark-only, on brand
   const showBrand = props.showBrand ?? true;
   const staging = (props.env ?? "staging") !== "production";
@@ -258,7 +258,7 @@ export const OnrampEngine: React.FC<OnrampEngineProps> = (props) => {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, paddingTop: 6, borderTop: `1px solid ${accent}26` }}>
           <span style={{ color: accent, opacity: 0.7 }}><Icon d={ZAP} size={12} /></span>
           <span style={{ fontSize: 9, color: c.sub }}>
-            engine by <a href="https://cyrusthegreat.dev" target="_blank" rel="noreferrer noopener" style={{ color: accent, fontWeight: 700, textDecoration: "none" }}>cyrusthegreat</a>
+            powered by <a href="https://cyrusgate.dev" target="_blank" rel="noreferrer noopener" style={{ color: accent, fontWeight: 700, textDecoration: "none" }}>CyrusGate</a>
           </span>
         </div>
       )}
