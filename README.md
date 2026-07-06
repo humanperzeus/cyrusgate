@@ -5,7 +5,7 @@
 - **No Tailwind, no CSS import** — all styling is inline
 - **No backend** — each provider opens its hosted onramp in a new tab
 - **Config via props** — provider keys, wallet, amount, token, env
-- **Curated providers**, ordered by low/fast KYC (Onramper aggregator first)
+- **Curated providers**, ordered by low/fast KYC (Ramp · Guardarian · Mercuryo · Alchemy Pay · Onramp.money)
 - **Staging by default** — full flow testable, no real money until `env="production"`
 - Ships the **⚡ powered by CyrusGate** mark (opt out with `showBrand={false}`)
 
@@ -30,8 +30,7 @@ import { OnrampEngine } from "@cyrusgate/onramp-engine";
   token="USDC"
   env="staging"                         // "staging" (default, no real money) or "production"
   keys={{
-    onramperApiKey: "pk_test_…",        // aggregator — biggest bang; use a test key in staging
-    rampHostApiKey: "…",
+    rampHostApiKey: "…",                // Ramp — self-serve; use a test key in staging
     guardarianUrl: "https://…",         // full partner widget URL (staging URL while env="staging")
     mercuryoUrl: "https://…",
     alchemyPayUrl: "https://…",

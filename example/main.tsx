@@ -17,8 +17,8 @@ createRoot(document.getElementById("root")!).render(
       <OnrampEngine token="USDC" amount="25" />
     </Section>
 
-    <Section title="2 · One key wired (Onramper → not 'soon'), still staging">
-      <OnrampEngine token="USDC" keys={{ onramperApiKey: "pk_test_123" }} />
+    <Section title="2 · One key wired (Ramp → not 'soon'), still staging">
+      <OnrampEngine token="USDC" keys={{ rampHostApiKey: "demo_host_key" }} />
     </Section>
 
     <Section title="3 · Production mode + fixed recipient + brand hidden">

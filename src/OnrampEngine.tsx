@@ -16,8 +16,6 @@ import * as React from "react";
  */
 
 export interface OnrampEngineKeys {
-  /** Onramper apiKey → buy.onramper.com. Aggregator (many providers + Apple/GPay). */
-  onramperApiKey?: string;
   /** Ramp host API key → app.ramp.network. */
   rampHostApiKey?: string;
   /** Full Guardarian partner widget URL. */
@@ -76,21 +74,26 @@ function toQuery(o: Record<string, string | undefined>): string {
 
 function buildProviders(p: OnrampEngineProps): Provider[] {
   const k = p.keys ?? {};
-  const { recipientAddress: to, amount, token } = p;
+  const { recipientAddress: to, amount } = p;
   const staging = (p.env ?? "staging") !== "production";
   const rampBase = staging ? "https://app.demo.ramp.network" : "https://app.ramp.network";
+  // Onramper dropped — it's a PAID aggregator. We integrate the direct
+  // providers (free, referral-commission). Ramp leads (self-serve, reputable).
   return [
     {
-      key: "onramper",
-      name: "Onramper",
-      methods: "Apple/Google Pay · card — 30+ providers",
-      kyc: "routes to lowest KYC",
-      kycGood: true,
+      key: "ramp",
+      name: "Ramp",
+      methods: "Apple Pay · Google Pay · card",
+      kyc: "light first-buy",
+      kycGood: false,
       best: true,
-      configured: !!k.onramperApiKey,
-      url: k.onramperApiKey
-        ? `https://buy.onramper.com/?${toQuery({ apiKey: k.onramperApiKey, mode: "buy", defaultCrypto: token?.toLowerCase(), defaultAmount: amount })}`
-        : "https://onramper.com/",
+      configured: !!k.rampHostApiKey,
+      url: `${rampBase}/?${toQuery({
+        hostApiKey: k.rampHostApiKey,
+        userAddress: to,
+        fiatValue: amount,
+        fiatCurrency: amount ? "USD" : undefined,
+      })}`,
     },
     {
       key: "guardarian",
@@ -109,20 +112,6 @@ function buildProviders(p: OnrampEngineProps): Provider[] {
       kycGood: true,
       configured: !!k.mercuryoUrl,
       url: k.mercuryoUrl || "https://mercuryo.io/",
-    },
-    {
-      key: "ramp",
-      name: "Ramp",
-      methods: "Apple Pay · card",
-      kyc: "light first-buy",
-      kycGood: false,
-      configured: !!k.rampHostApiKey,
-      url: `${rampBase}/?${toQuery({
-        hostApiKey: k.rampHostApiKey,
-        userAddress: to,
-        fiatValue: amount,
-        fiatCurrency: amount ? "USD" : undefined,
-      })}`,
     },
     {
       key: "alchemypay",
@@ -191,7 +180,9 @@ export const OnrampEngine: React.FC<OnrampEngineProps> = (props) => {
       style={{
         fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         border: `2px solid ${accent}66`,
-        background: `${accent}14`,
+        // SOLID dark card so the widget always shows its branded dark-gold
+        // look on ANY host (light, dark, transparent) — never washed out.
+        background: "#17130c",
         borderRadius: 14,
         padding: 16,
         display: "flex",
