@@ -60,7 +60,7 @@ The engine is locked to the dark **CyrusGate gold** look on purpose — it's a b
 Use a hosted static-iframe embed instead:
 
 ```html
-<iframe src="https://cyrusgate.dev/embed/onramp?token=USDC&amount=25"
+<iframe src="https://cyrusthegreat.dev/embed/onramp?token=USDC&amount=25"
         width="460" height="420" style="border:0;border-radius:12px" loading="lazy"></iframe>
 ```
 
